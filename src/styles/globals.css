@@ -1,0 +1,45 @@
+/* Pretendard — 추후 self-host 권장. 지금은 dynamic-subset CDN. (@import는 다른 규칙보다 먼저) */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+@import "tailwindcss";
+
+/*
+ * 디자인 토큰 단일 소스 (design-system/DESIGN.md 참조).
+ * 기본 세팅 단계라 핵심 토큰만 둔다 — 전체 토큰 카탈로그는 디자인 시스템 작업에서 확장.
+ */
+:root {
+  --surface: #ffffff;
+  --content: #f7f8fa;
+  --text-default: #1a1a1a;
+  --text-secondary: #555b66;
+  --text-muted: #8a909a;
+  --border-default: #e5e7eb;
+  --primary: #2d64fa;
+}
+
+[data-theme="dark"] {
+  --surface: #16181d;
+  --content: #1f232b;
+  --text-default: #f2f3f5;
+  --text-secondary: #b5bbc5;
+  --text-muted: #7c828c;
+  --border-default: #2c313a;
+  --primary: #4b7bff;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-content: var(--content);
+  --color-default: var(--text-default);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-border-default: var(--border-default);
+  --color-primary: var(--primary);
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system,
+    BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+body {
+  background: var(--surface);
+  color: var(--text-default);
+  font-family: var(--font-sans);
+}
