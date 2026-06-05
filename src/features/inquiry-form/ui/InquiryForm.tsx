@@ -74,7 +74,7 @@ export function InquiryForm() {
                 문의가 접수됐어요
               </h2>
               <p className="m-0 max-w-[420px] text-[15px] leading-[1.6] text-secondary">
-                남겨주신 맥락에 맞는 강사 매칭을 검토해 평균 1영업일 안에
+                남겨주신 내용을 바탕으로 직무·업종에 맞는 강사를 검토해
                 회신드릴게요.
               </p>
               <button
@@ -113,10 +113,10 @@ export function InquiryForm() {
               강사 매칭 문의
             </h2>
             <p className="mt-2 text-sm leading-[1.6] text-secondary">
-              교육 목표와 대상만 알려주세요. 강사 찾기는 저희가 할게요. 정확한
-              임직원 수·예산은 적지 않으셔도 괜찮아요.
+              교육 목표와 대상만 알려주세요. 강사 찾기는 저희가 할게요. 임직원
+              수·예산은 아직 몰라도 괜찮아요.
               <br />
-              문의를 통해 더 자세한 정보를 전달받을 수 있어요.
+              자세한 건 회신 때 같이 맞춰가요.
             </p>
           </div>
 
@@ -127,7 +127,7 @@ export function InquiryForm() {
                 <input
                   id="company"
                   className={INPUT}
-                  placeholder="예) ax-bridge"
+                  placeholder="예) AX 브릿지"
                   aria-invalid={errors.company ? true : undefined}
                   aria-describedby={errors.company ? "company-error" : undefined}
                   {...register("company")}
@@ -267,7 +267,7 @@ export function InquiryForm() {
                         {showCustom && (
                           <input
                             className={INPUT}
-                            placeholder="예: 개발본부 / DX팀"
+                            placeholder="예) 개발본부 / DX팀"
                             value={value}
                             onChange={(e) => field.onChange(e.target.value)}
                           />
@@ -355,7 +355,7 @@ export function InquiryForm() {
               {failed
                 ? "전송에 실패했어요. 잠시 후 다시 시도해 주세요."
                 : isValid
-                  ? "평균 1영업일 안에 회신드려요."
+                  ? "보내주시면 저희가 확인하고 회신드릴게요."
                   : "회사명·담당자·이메일·동의가 필요해요."}
             </span>
           </div>
