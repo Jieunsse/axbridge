@@ -73,11 +73,11 @@ export function SelfCheck() {
               key={group.idx}
               className="px-9 py-[30px] max-md:px-[22px] max-md:py-[26px] [&+&]:border-t [&+&]:border-border-divider"
             >
-              <div className="mb-[6px] flex items-center gap-3">
-                <span className="flex-none rounded-[var(--radius-sm)] bg-brand-purple/[0.09] px-[9px] py-1 text-[12px] font-bold tracking-[0.02em] text-brand-purple [font-variant-numeric:tabular-nums]">
+              <div className="mb-[6px] flex items-start gap-3">
+                <span className="mt-[3px] flex-none rounded-[var(--radius-sm)] bg-brand-purple/[0.09] px-[9px] py-1 text-[12px] font-bold tracking-[0.02em] text-brand-purple [font-variant-numeric:tabular-nums]">
                   {group.idx}
                 </span>
-                <h3 className="text-[18px] max-md:text-[16.5px] font-bold tracking-[-0.01em] text-default max-lg:whitespace-normal max-lg:break-keep whitespace-nowrap">
+                <h3 className="text-[18px] max-md:text-[16.5px] font-bold leading-[1.4] tracking-[-0.01em] text-default max-lg:whitespace-normal max-lg:break-keep whitespace-nowrap">
                   {group.title}
                 </h3>
               </div>
