@@ -104,12 +104,12 @@ export function SelfCheck() {
                     role="switch"
                     aria-checked={on}
                     onClick={() => toggle(key)}
-                    className={`group flex w-full cursor-pointer items-center gap-5 border-t border-border-divider py-[17px] text-left focus-visible:outline-none ${
+                    className={`group flex w-full cursor-pointer items-center gap-5 max-md:gap-3 border-t border-border-divider py-[17px] text-left focus-visible:outline-none ${
                       ri === 0 ? "border-t-0 pt-[14px]" : ""
                     }`}
                   >
                     <span
-                      className={`min-w-0 flex-1 break-keep text-[16.5px] leading-[1.5] [text-wrap:pretty] transition-[color,font-weight] duration-150 ${
+                      className={`min-w-0 flex-1 break-keep text-[16.5px] max-md:text-[15px] leading-[1.5] [text-wrap:pretty] transition-[color,font-weight] duration-150 ${
                         on ? "font-semibold text-default" : "text-secondary"
                       }`}
                     >
