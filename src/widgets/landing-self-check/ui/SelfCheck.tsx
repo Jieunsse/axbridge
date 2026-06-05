@@ -62,6 +62,9 @@ export function SelfCheck() {
           <p className="mt-4 max-w-[600px] text-[17px] leading-[1.65] text-secondary [text-wrap:pretty]">
             선택한 항목이 많을수록 매칭 근거가 명확해져요.
           </p>
+          <p className="mt-2 text-[12.5px] leading-[1.45] text-muted">
+            체크 내용은 저장·수집되지 않아요.
+          </p>
         </div>
 
         <div className="mt-10 overflow-hidden rounded-[var(--radius-xl)] border border-border-default bg-surface shadow-[var(--shadow-sm)]">
@@ -140,16 +143,20 @@ export function SelfCheck() {
               </span>
               <p className="mt-3 text-[16px] font-semibold leading-[1.55] tracking-[-0.01em] text-default [text-wrap:pretty]">
                 {count === 0 ? (
-                  "짚어보면 한두 개는 분명 걸릴 거예요."
-                ) : count <= 2 ? (
+                  "체크는 1분 내외로 금방 끝나요!"
+                ) : count === 1 ? (
                   <>
-                    벌써 <b className="text-brand-purple">{count}곳</b>이 걸렸네요.
-                    이 정도면 AX를 도입할 근거가 명확해요.
+                    한 곳이 걸렸네요. 나머지도 마저 짚어보면 그림이 더 또렷해져요.
+                  </>
+                ) : count <= 3 ? (
+                  <>
+                    비슷한 고민이 <b className="text-brand-purple">{count}곳</b>
+                    겹치네요. 우리 팀만의 문제가 아니에요.
                   </>
                 ) : (
                   <>
-                    짚인 곳이 <b className="text-brand-purple">{count}곳</b>이네요.
-                    우리 회사 맥락에 맞는 강사부터 찾아드릴게요.
+                    짚인 곳이 <b className="text-brand-purple">{count}곳</b>,
+                    지표가 명확합니다. 강사 매칭을 적극 권장해요.
                   </>
                 )}
               </p>
@@ -163,9 +170,6 @@ export function SelfCheck() {
               >
                 강사 매칭 문의
               </button>
-              <span className="text-right text-[12.5px] leading-[1.45] text-muted max-md:text-center">
-                체크 내용은 저장·수집되지 않아요.
-              </span>
             </div>
           </div>
         </div>

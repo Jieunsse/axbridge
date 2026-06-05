@@ -7,11 +7,11 @@ import { goToInquiry } from "@/features/engagement";
 
 const DIALOG = [
   { who: "in", t: "AI 교육, 어디부터 시작할지 막막해요." },
-  { who: "out", t: "맥락에 맞는 강사를 골라 이어드려요." },
+  { who: "out", t: "우리 직무를 아는 강사부터 골라 이어드려요." },
   { who: "in", t: "우리 직무에 맞는 실무 강의가 필요해요." },
   { who: "out", t: "직무·업종별 검증 강사만 매칭해요." },
   { who: "in", t: "검증된 강사인지 어떻게 믿죠?" },
-  { who: "out", t: "이력·후기·실강 검증을 통과한 강사만 골라요." },
+  { who: "out", t: "이력·후기·실강 검증, 모두 통과한 강사만 연결해드려요." },
 ] as const;
 
 const AVATAR =
@@ -109,7 +109,7 @@ export function Conversation() {
             <img src="/assets/axhub-mark-onDark.png" alt="" />
           </div>
           <div className="w-max max-w-full whitespace-nowrap rounded-[18px] rounded-br-[6px] bg-brand-amber px-[18px] py-3 text-[15.5px] font-bold leading-[1.5] text-brand-ink max-md:px-[13px] max-md:py-2 max-md:text-[13px] max-sm:px-[11px] max-sm:text-[12px]">
-            지금 고민, 1영업일 안에 답해 드릴게요.
+            지금 고민, 저희가 빠르게 답해 드릴게요.
           </div>
         </div>
       </div>

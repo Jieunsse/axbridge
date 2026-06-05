@@ -21,7 +21,7 @@ export function Footer() {
         <div className="mt-14 flex flex-wrap items-start gap-10">
           <div className="min-w-[320px] max-md:min-w-0 flex-[1_1_440px]">
             <h2 className="m-0 break-keep text-[32px] font-semibold leading-[1.4] tracking-[-0.02em] [text-wrap:balance] max-md:text-[26px]">
-              검증된 AI·AX 강사를 기업에 이어드려요
+              검증된 AI·AX 강사를 기업에 연결해드려요
               <br />
               지금 강사 매칭을 문의해보세요.
             </h2>
