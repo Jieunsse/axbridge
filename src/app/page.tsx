@@ -1,10 +1,29 @@
+import { Header } from "@/widgets/site-header";
+import { Hero } from "@/widgets/landing-hero";
+import { Pain } from "@/widgets/landing-pain";
+import { Conversation } from "@/widgets/landing-conversation";
+import { HowItWorks } from "@/widgets/landing-how-it-works";
+import { Trust } from "@/widgets/landing-trust";
+import { SelfCheck } from "@/widgets/landing-self-check";
+import { FinalCta } from "@/widgets/landing-final-cta";
+import { InquiryForm } from "@/features/inquiry-form";
+import { EngagementTracker } from "@/features/engagement";
+import { Footer } from "@/widgets/site-footer";
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center">
-      <h1 className="text-3xl font-bold">기업 AI/AX 교육 강사 매칭</h1>
-      <p className="max-w-md text-secondary">
-        우리 회사에 맞는 AI/AX 교육 강사를 찾으세요. 문의 폼은 곧 연결됩니다.
-      </p>
-    </main>
+    <>
+      <Header />
+      <Hero />
+      <Pain />
+      <Conversation />
+      <HowItWorks />
+      <Trust />
+      <SelfCheck />
+      <FinalCta />
+      <InquiryForm />
+      <Footer />
+      <EngagementTracker />
+    </>
   );
 }
