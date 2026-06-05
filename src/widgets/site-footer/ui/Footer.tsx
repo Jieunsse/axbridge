@@ -5,7 +5,7 @@ import { goToInquiry } from "@/features/engagement";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border-divider bg-surface pb-14 pt-20 text-default">
+    <footer className="border-t border-border-divider bg-surface pb-14 pt-20 max-md:pt-14 text-default">
       <div className={WRAP}>
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -19,8 +19,8 @@ export function Footer() {
           </span>
         </div>
         <div className="mt-14 flex flex-wrap items-start gap-10">
-          <div className="min-w-[320px] flex-[1_1_440px]">
-            <h2 className="m-0 text-[32px] font-semibold leading-[1.4] tracking-[-0.02em] [text-wrap:balance] max-md:text-[26px]">
+          <div className="min-w-[320px] max-md:min-w-0 flex-[1_1_440px]">
+            <h2 className="m-0 break-keep text-[32px] font-semibold leading-[1.4] tracking-[-0.02em] [text-wrap:balance] max-md:text-[26px]">
               검증된 AI·AX 강사를 기업에 이어드려요
               <br />
               지금 강사 매칭을 문의해보세요.
@@ -39,7 +39,7 @@ export function Footer() {
               </svg>
             </button>
           </div>
-          <div className="flex flex-none gap-16 pt-1.5 max-md:flex-wrap max-md:gap-10">
+          <div className="flex flex-none gap-16 pt-1.5 max-md:flex-wrap max-md:gap-8">
             <div>
               <div className="mb-3 text-[15px] text-muted">Email</div>
               <a

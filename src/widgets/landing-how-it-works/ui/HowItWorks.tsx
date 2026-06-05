@@ -33,20 +33,20 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section id="how" className="bg-content py-[84px]">
+    <section id="how" className="bg-content py-[84px] max-md:py-[56px]">
       <div className={WRAP}>
         <div className="mx-auto mb-12 max-w-[640px] text-center">
           <span className="text-[13px] font-bold uppercase tracking-[0.04em] text-primary">
             How it works
           </span>
-          <h2 className="mt-3 text-[34px] font-extrabold tracking-[-0.02em] [text-wrap:balance]">
+          <h2 className="mt-3 text-[34px] font-extrabold tracking-[-0.02em] [text-wrap:balance] max-md:text-[26px]">
             탐색은 저희가, 결정은 여러분이
           </h2>
           <p className="mt-[14px] text-base leading-[1.6] text-secondary">
             기업의 상황에 맞게 빠른 AX 전환을 진행할 수 있어요.
           </p>
         </div>
-        <div className="grid grid-cols-3 gap-[22px] max-md:grid-cols-1">
+        <div className="grid grid-cols-3 gap-[22px] max-lg:grid-cols-2 max-md:gap-4 max-sm:grid-cols-1">
           {STEPS.map((s, i) => (
             <div
               key={i}
@@ -58,7 +58,7 @@ export function HowItWorks() {
               <h3 className="mt-[18px] text-[18px] font-bold tracking-[-0.01em]">
                 {s.t}
               </h3>
-              <p className="mt-2 text-sm leading-[1.6] text-secondary">{s.d}</p>
+              <p className="mt-2 break-keep text-sm leading-[1.6] text-secondary">{s.d}</p>
             </div>
           ))}
         </div>

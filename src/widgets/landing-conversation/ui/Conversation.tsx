@@ -21,7 +21,7 @@ const AVATAR_HRD =
 const AVATAR_BRIDGE =
   "bg-brand-purple p-[9px] shadow-[0_6px_18px_rgba(109,49,157,0.3)] [&_img]:h-full [&_img]:w-full [&_img]:object-contain";
 const BUBBLE_BASE =
-  "w-max max-w-full whitespace-nowrap rounded-[18px] px-[18px] py-3 text-[15.5px] font-medium leading-[1.5] max-md:px-[15px] max-md:py-2.5 max-md:text-[14px]";
+  "w-max max-w-full whitespace-nowrap rounded-[18px] px-[18px] py-3 text-[15.5px] font-medium leading-[1.5] max-md:px-[13px] max-md:py-2 max-md:text-[13px] max-sm:px-[11px] max-sm:text-[12px]";
 
 export function Conversation() {
   const ref = useRef<HTMLDivElement>(null);
@@ -50,12 +50,12 @@ export function Conversation() {
   }, []);
 
   return (
-    <section id="cases" className="bg-surface pb-[84px] pt-[76px]">
+    <section id="cases" className="bg-surface pb-[84px] pt-[76px] max-md:pb-[64px] max-md:pt-[56px]">
       <div className={`${WRAP} mx-auto max-w-[760px] text-center`}>
         <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-brand-purple/[0.22] bg-brand-purple/[0.07] px-4 py-[7px] text-[13px] font-semibold text-brand-purple">
           <PhI name="chats-circle" /> 교육담당의 진짜 고민
         </span>
-        <h2 className="mx-auto mt-[22px] max-w-[640px] text-[38px] font-extrabold leading-[1.3] tracking-[-0.03em] [text-wrap:balance] max-md:text-[28px]">
+        <h2 className="mx-auto mt-[22px] max-w-[640px] text-[38px] font-extrabold leading-[1.3] tracking-[-0.03em] [text-wrap:balance] max-md:text-[28px] max-sm:text-[24px]">
           막막했던 강사 찾기,
           <br />
           <span className="text-brand-purple">AX 브릿지</span>가 답해드려요
@@ -67,14 +67,14 @@ export function Conversation() {
 
       <div
         ref={ref}
-        className={`thread ${WRAP} mx-auto mt-10 max-w-[720px] space-y-3${play ? " play" : ""}`}
+        className={`thread ${WRAP} mx-auto mt-10 max-w-[720px] space-y-3 max-md:space-y-[18px]${play ? " play" : ""}`}
       >
         {DIALOG.map((m, i) => {
           const isIn = m.who === "in";
           return (
             <div
               key={i}
-              className={`msg relative ${isIn ? "pl-[54px] max-md:pl-12" : "pr-[54px] max-md:pr-12"}`}
+              className={`msg relative ${isIn ? "pl-[54px] max-md:pl-11" : "pr-[54px] max-md:pr-11"}`}
               style={{ "--i": i } as React.CSSProperties}
             >
               <div
@@ -101,14 +101,14 @@ export function Conversation() {
         })}
 
         <div
-          className="msg relative pl-[54px] max-md:pl-12"
+          className="msg relative pl-[54px] max-md:pl-11"
           style={{ "--i": DIALOG.length } as React.CSSProperties}
         >
           <div className={`${AVATAR} left-0 ${AVATAR_BRIDGE}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/assets/axhub-mark-onDark.png" alt="" />
           </div>
-          <div className="w-max max-w-full whitespace-nowrap rounded-[18px] rounded-br-[6px] bg-brand-amber px-[18px] py-3 text-[15.5px] font-bold leading-[1.5] text-brand-ink max-md:px-[15px] max-md:py-2.5 max-md:text-[14px]">
+          <div className="w-max max-w-full whitespace-nowrap rounded-[18px] rounded-br-[6px] bg-brand-amber px-[18px] py-3 text-[15.5px] font-bold leading-[1.5] text-brand-ink max-md:px-[13px] max-md:py-2 max-md:text-[13px] max-sm:px-[11px] max-sm:text-[12px]">
             지금 고민, 1영업일 안에 답해 드릴게요.
           </div>
         </div>

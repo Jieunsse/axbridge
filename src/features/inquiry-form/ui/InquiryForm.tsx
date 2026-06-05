@@ -15,7 +15,7 @@ const INPUT =
 const DEPT_PRESETS = ["전사", "개발·엔지니어링", "기획·마케팅", "경영지원·HR"] as const;
 const DEPT_CUSTOM = "직접 입력";
 const CHIP =
-  "h-[34px] rounded-full border px-[14px] text-[13px] font-medium transition-colors";
+  "h-[34px] max-md:h-11 rounded-full border px-[14px] max-md:px-4 text-[13px] font-medium transition-colors";
 const CHIP_OFF =
   "border-border-default bg-surface text-secondary hover:border-border-strong hover:bg-content hover:text-default";
 const CHIP_ON =
@@ -62,7 +62,7 @@ export function InquiryForm() {
     return (
       <section
         id="inquiry"
-        className="border-t border-border-divider bg-layout-bg py-[84px]"
+        className="border-t border-border-divider bg-layout-bg py-[84px] max-md:py-[56px]"
       >
         <div className={WRAP}>
           <div className="mx-auto max-w-[720px] overflow-hidden rounded-[20px] border border-border-default bg-surface shadow-[var(--shadow-md)]">
@@ -108,7 +108,7 @@ export function InquiryForm() {
           onFocus={() => track("form_start")}
           className="mx-auto max-w-[720px] overflow-hidden rounded-[20px] border border-border-default bg-surface shadow-[var(--shadow-md)]"
         >
-          <div className="border-b border-border-divider px-8 py-7">
+          <div className="border-b border-border-divider px-8 max-md:px-5 py-7">
             <h2 className="m-0 text-[24px] font-extrabold tracking-[-0.02em]">
               강사 매칭 문의
             </h2>
@@ -120,7 +120,7 @@ export function InquiryForm() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-[22px] px-8 py-7">
+          <div className="flex flex-col gap-[22px] px-8 max-md:px-5 py-7">
             <div className="grid grid-cols-2 gap-4 max-md:grid-cols-1">
               <div className="flex flex-col gap-[7px]">
                 <label htmlFor="company" className={FLD_LABEL}>회사명</label>
@@ -342,11 +342,11 @@ export function InquiryForm() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4 border-t border-border-divider bg-content px-8 py-[22px]">
+          <div className="flex items-center gap-4 max-sm:flex-col max-sm:items-stretch border-t border-border-divider bg-content px-8 max-md:px-5 py-[22px]">
             <button
               type="submit"
               disabled={!isValid || isSubmitting}
-              className={`${BTN.base} ${BTN.lg} ${BTN.primary} disabled:cursor-not-allowed disabled:opacity-60`}
+              className={`${BTN.base} ${BTN.lg} ${BTN.primary} max-sm:w-full disabled:cursor-not-allowed disabled:opacity-60`}
             >
               <PhI name="paper-plane-tilt" />{" "}
               {isSubmitting ? "보내는 중…" : "문의 보내기"}

@@ -1,11 +1,12 @@
 "use client";
 
 import { WRAP } from "@/shared/ui/styles";
+import { goToInquiry } from "@/features/engagement";
 
 export function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-border-divider bg-white/[0.86] [backdrop-filter:blur(6px)]">
-      <div className={`${WRAP} flex h-[66px] items-center gap-7`}>
+      <div className={`${WRAP} flex h-[66px] items-center gap-7 max-md:gap-3`}>
         <a
           href="#top"
           className="flex items-center gap-[9px] text-[19px] font-extrabold tracking-[-0.02em]"
@@ -46,6 +47,12 @@ export function Header() {
           </a>
         </nav>
         <span className="flex-1" />
+        <button
+          onClick={goToInquiry}
+          className="md:hidden inline-flex h-10 items-center justify-center whitespace-nowrap rounded-[var(--radius-md)] bg-brand-amber px-[18px] text-sm font-bold text-brand-ink active:translate-y-px"
+        >
+          문의
+        </button>
       </div>
     </header>
   );

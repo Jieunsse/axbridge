@@ -7,14 +7,14 @@ export function FinalCta() {
   return (
     <section
       id="start"
-      className="relative overflow-hidden bg-brand-purple-deep py-[108px] text-white after:pointer-events-none after:absolute after:-bottom-[180px] after:-right-[160px] after:h-[540px] after:w-[540px] after:rounded-full after:bg-[radial-gradient(circle_at_center,rgba(251,176,59,0.18),transparent_62%)] after:content-['']"
+      className="relative overflow-hidden bg-brand-purple-deep py-[108px] max-md:py-[72px] text-white after:pointer-events-none after:absolute after:-bottom-[180px] after:-right-[160px] after:h-[540px] after:w-[540px] after:rounded-full after:bg-[radial-gradient(circle_at_center,rgba(251,176,59,0.18),transparent_62%)] after:content-['']"
     >
       <div className={`${WRAP} relative z-[1]`}>
         <span className="inline-flex items-center gap-[10px] text-sm font-semibold tracking-[-0.01em] text-white/[0.72]">
           <span className="h-[9px] w-[9px] flex-none rounded-full bg-brand-amber shadow-[0_0_0_4px_rgba(251,176,59,0.22)]" />
           교육을 미루는 사이에도, 격차는 벌어져요
         </span>
-        <h2 className="mt-[22px] max-w-[840px] text-[52px] font-extrabold leading-[1.2] tracking-[-0.03em] [text-wrap:balance] max-md:text-[31px]">
+        <h2 className="mt-[22px] max-w-[840px] text-[52px] font-extrabold leading-[1.2] tracking-[-0.03em] [text-wrap:balance] max-lg:text-[42px] max-md:text-[31px] max-sm:text-[28px]">
           AX 교육, <span className="text-brand-amber">지금</span>이<br />
           가장 빠른 때입니다.
         </h2>

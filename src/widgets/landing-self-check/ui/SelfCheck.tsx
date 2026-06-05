@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { scrollToInquiry } from "@/shared/lib/scroll";
 
-const WRAP = "mx-auto w-full max-w-[880px] px-7";
+const WRAP = "mx-auto w-full max-w-[880px] px-7 max-md:px-5";
 
 const GROUPS = [
   {
@@ -74,7 +74,7 @@ export function SelfCheck() {
                 <span className="flex-none rounded-[var(--radius-sm)] bg-brand-purple/[0.09] px-[9px] py-1 text-[12px] font-bold tracking-[0.02em] text-brand-purple [font-variant-numeric:tabular-nums]">
                   {group.idx}
                 </span>
-                <h3 className="text-[18px] font-bold tracking-[-0.01em] text-default max-md:whitespace-normal whitespace-nowrap">
+                <h3 className="text-[18px] max-md:text-[16.5px] font-bold tracking-[-0.01em] text-default max-lg:whitespace-normal max-lg:break-keep whitespace-nowrap">
                   {group.title}
                 </h3>
               </div>
@@ -82,6 +82,18 @@ export function SelfCheck() {
               {group.items.map((label, ri) => {
                 const key = `${gi}-${ri}`;
                 const on = !!checked[key];
+                const ci = label.indexOf(",");
+                const labelNode =
+                  ci === -1 ? (
+                    label
+                  ) : (
+                    <>
+                      {label.slice(0, ci + 1)}
+                      <span className="max-md:hidden"> </span>
+                      <br className="hidden max-md:block" />
+                      {label.slice(ci + 1).trimStart()}
+                    </>
+                  );
                 return (
                   <button
                     key={key}
@@ -94,11 +106,11 @@ export function SelfCheck() {
                     }`}
                   >
                     <span
-                      className={`min-w-0 flex-1 text-[16.5px] leading-[1.5] [text-wrap:pretty] transition-[color,font-weight] duration-150 ${
+                      className={`min-w-0 flex-1 break-keep text-[16.5px] leading-[1.5] [text-wrap:pretty] transition-[color,font-weight] duration-150 ${
                         on ? "font-semibold text-default" : "text-secondary"
                       }`}
                     >
-                      {label}
+                      {labelNode}
                     </span>
                     <span
                       aria-hidden

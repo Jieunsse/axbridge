@@ -37,7 +37,7 @@ const QROWS = [
 ];
 
 const CHIP_BASE =
-  "inline-flex items-center gap-[11px] whitespace-nowrap rounded-[14px] px-[26px] py-[15px] text-[18px] font-semibold before:h-[7px] before:w-[7px] before:flex-none before:rounded-full before:content-['']";
+  "inline-flex items-center gap-[11px] max-md:gap-2 whitespace-nowrap rounded-[14px] px-[26px] py-[15px] max-md:px-[18px] max-md:py-[11px] text-[18px] max-md:text-[15px] font-semibold before:h-[7px] before:w-[7px] before:flex-none before:rounded-full before:content-['']";
 const CHIP_VARIANT = {
   ghost:
     "border border-white/[0.14] bg-white/[0.03] text-white/[0.52] before:bg-current before:opacity-[0.35]",
@@ -49,13 +49,13 @@ export function Pain() {
   return (
     <section
       id="pain"
-      className="overflow-hidden bg-[#0e0f11] pb-[110px] pt-[100px] text-white"
+      className="overflow-hidden bg-[#0e0f11] pb-[110px] pt-[100px] text-white max-md:pb-[72px] max-md:pt-[60px]"
     >
       <div className={`${WRAP} text-center`}>
         <span className="inline-flex items-center whitespace-nowrap rounded-full border border-brand-amber/40 bg-brand-amber/[0.12] px-4 py-[7px] text-[13px] font-semibold tracking-[0.01em] text-brand-amber">
           강사 찾기의 현실
         </span>
-        <h2 className="mx-auto mt-[26px] max-w-[760px] text-[46px] font-extrabold leading-[1.3] tracking-[-0.03em] [text-wrap:balance] max-md:text-[30px]">
+        <h2 className="mx-auto mt-[26px] max-w-[760px] text-[46px] font-extrabold leading-[1.3] tracking-[-0.03em] [text-wrap:balance] max-lg:text-[38px] max-md:text-[30px] max-sm:text-[26px]">
           쓸 만한 AI·AX 강사 한 명,
           <br />
           직접 찾으려니 막막하지 않으셨어요?
@@ -65,11 +65,11 @@ export function Pain() {
         </p>
       </div>
 
-      <div className="qstream marquee-mask mt-[60px] flex flex-col gap-[18px]">
+      <div className="qstream marquee-mask mt-[60px] max-md:mt-10 flex flex-col gap-[18px] max-md:gap-3">
         {QROWS.map((row, i) => (
           <div
             key={i}
-            className={`qrow${row.rev ? " qrow-rev" : ""} flex w-max gap-[18px] will-change-transform`}
+            className={`qrow${row.rev ? " qrow-rev" : ""} flex w-max gap-[18px] max-md:gap-3 will-change-transform`}
             style={{ "--qd": `${row.d}s` } as React.CSSProperties}
           >
             {[...row.items, ...row.items].map((t, j) => (
