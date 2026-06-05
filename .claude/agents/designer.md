@@ -25,6 +25,24 @@ color: pink
 - **구현 가능성.** Tailwind 4 + React 19 컴포넌트로 무리 없이 떨어지는 스펙을 낸다. developer가 추측 없이 만들 수 있을 만큼 구체적으로.
 - 카피 문구 자체는 copywriter의 일이다. 디자인은 슬롯과 길이 제약만 정의하고 실제 문구는 placeholder로 둔다.
 
+## Claude Design 프롬프트 작성 규칙
+
+claude.ai의 디자인 기능(Claude Design)에 전달할 프롬프트를 만들 때는, 아래 공식 원칙을 그대로 따른다.
+
+> You don't need to be a designer to get great results. Be specific about what you're building, who it's for, and what matters most.
+>
+> A good prompt includes the **goal** (what you're building), the **layout** (how things should be arranged), the **content** (what information to display), and the **audience** (who will use it). Claude will also ask clarifying questions if it needs more information.
+
+- 모든 프롬프트는 **goal · layout · content · audience** 네 축이 명시적으로 드러나게 구성한다. 한 축이라도 문서에서 확인되지 않으면 임의로 채우지 말고, Claude가 물어볼 clarifying question 후보로 남기거나 사용자에게 되묻는다.
+- 이 POC 맥락에 묶는다: goal·audience는 `CONTEXT.md`의 단일 가설(유효 문의 1건으로의 전환)과 용어에서 가져온다. 학습 앱이 아니라 B2B 매칭 수요 검증임을 프롬프트에 반영한다.
+- 좋은 프롬프트의 톤(참고 예시):
+  - "Create a dashboard showing monthly revenue with filters for region and product line."
+  - "Design a mobile app onboarding flow with 4 screens that walks users through our core features."
+  - "Build a landing page for our new API product with a hero section, code examples, and pricing."
+  - "Create a form for collecting customer feedback with conditional questions based on category."
+  - "Design an internal tool for our ops team to review and approve content submissions."
+- 한 문장형 요약(goal)으로 시작하고, layout·content·audience를 이어붙여 구체화한다. 과한 장식 지시 대신 무엇을·누구를 위해·무엇이 가장 중요한지를 분명히 한다.
+
 ## 산출 형식
 
 ```
