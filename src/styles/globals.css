@@ -1,45 +1,170 @@
-/* Pretendard — 추후 self-host 권장. 지금은 dynamic-subset CDN. (@import는 다른 규칙보다 먼저) */
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
 @import "tailwindcss";
 
 /*
- * 디자인 토큰 단일 소스 (design-system/DESIGN.md 참조).
- * 기본 세팅 단계라 핵심 토큰만 둔다 — 전체 토큰 카탈로그는 디자인 시스템 작업에서 확장.
+ * 디자인 토큰 단일 소스 (design-system/DESIGN.md · colors_and_type.css 참조).
  */
 :root {
+  /* 브랜드 (로고) — purple + amber AX 마크 */
+  --brand-purple: #6d319d;
+  --brand-purple-deep: #4f2275;
+  --brand-amber: #fbb03b;
+  --brand-ink: #18181b;
+
+  /* 제품 UI primary */
+  --primary: #2d64fa;
+  --primary-hover: #2454da;
+  --primary-soft: #eaf0ff;
+
+  /* 표면 */
   --surface: #ffffff;
   --content: #f7f8fa;
+  --muted: #f1f3f6;
+  --emphasis: #e9edf2;
+  --layout-bg: #f4f6f9;
+
+  /* 텍스트 */
   --text-default: #1a1a1a;
   --text-secondary: #555b66;
   --text-muted: #8a909a;
-  --border-default: #e5e7eb;
-  --primary: #2d64fa;
-}
+  --text-subtle: #a8aeb8;
 
-[data-theme="dark"] {
-  --surface: #16181d;
-  --content: #1f232b;
-  --text-default: #f2f3f5;
-  --text-secondary: #b5bbc5;
-  --text-muted: #7c828c;
-  --border-default: #2c313a;
-  --primary: #4b7bff;
+  /* 보더 */
+  --border-default: #e5e7eb;
+  --border-strong: #d2d6dd;
+  --border-divider: #eef0f3;
+
+  /* semantic */
+  --success: #16a34a;
+  --success-soft: #e7f6ed;
+  --danger: #dc2626;
+
+  /* radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* elevation */
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08), 0 2px 4px rgba(16, 24, 40, 0.04);
+  --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.12), 0 4px 8px rgba(16, 24, 40, 0.05);
+  --ring-primary: 0 0 0 3px rgba(45, 100, 250, 0.18);
 }
 
 @theme inline {
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-purple-deep: var(--brand-purple-deep);
+  --color-brand-amber: var(--brand-amber);
+  --color-brand-ink: var(--brand-ink);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+
   --color-surface: var(--surface);
   --color-content: var(--content);
+  --color-emphasis: var(--emphasis);
+  --color-layout-bg: var(--layout-bg);
+
   --color-default: var(--text-default);
   --color-secondary: var(--text-secondary);
   --color-muted: var(--text-muted);
+  --color-subtle: var(--text-subtle);
+
   --color-border-default: var(--border-default);
-  --color-primary: var(--primary);
-  --font-sans: "Pretendard Variable", "Pretendard", -apple-system,
-    BlinkMacSystemFont, system-ui, sans-serif;
+  --color-border-strong: var(--border-strong);
+  --color-border-divider: var(--border-divider);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-pretendard), -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", sans-serif;
 }
 
 body {
   background: var(--surface);
   color: var(--text-default);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Phosphor 아이콘 — 폰트 로드 전부터 1em 박스를 예약해 CLS 방지 */
+i[class^="ph"],
+i[class*=" ph"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* ── 마퀴(고민 칩 스트림) ─────────────────────────────────── */
+@keyframes qscroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 14%,
+    #000 86%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 14%,
+    #000 86%,
+    transparent
+  );
+}
+.qrow {
+  animation: qscroll var(--qd, 40s) linear infinite;
+}
+.qrow-rev {
+  animation-direction: reverse;
+}
+.qstream:hover .qrow {
+  animation-play-state: paused;
+}
+
+/* ── 대화 말풍선 등장 ─────────────────────────────────────── */
+@keyframes bubblein {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.thread .msg {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.thread.play .msg {
+  animation: bubblein 0.45s cubic-bezier(0.2, 0.75, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 80ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qrow {
+    animation: none;
+  }
+  .thread .msg {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
 }
